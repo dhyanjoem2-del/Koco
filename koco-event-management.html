@@ -105,6 +105,91 @@
     .contact-layout { display:grid; grid-template-columns:1fr .8fr; gap:80px; align-items:center; }
     .contact h2 { max-width:560px; }
     .contact .section-intro { color:#49523e; margin:22px 0 28px; }
+    .profile-section { background:linear-gradient(150deg,#173b2b,#24523b); color:#fffdf8; }
+    .profile-section .eyebrow { color:var(--lime); }
+    .profile-section .section-heading h2 { color:#fffdf8; }
+    .profile-section .section-intro { color:#e0e8df; }
+    .profile-maker { display:grid; grid-template-columns:minmax(230px,.7fr) minmax(0,1.3fr); gap:26px; align-items:start; }
+    .profile-preview-card { padding:28px 22px; border:1px solid var(--line); border-radius:24px 18px 26px 18px; background:var(--lime); text-align:center; box-shadow:0 14px 32px rgba(30,45,25,.08); }
+    .profile-preview-avatar { --profile-accent:#d2e87b; width:178px; height:178px; margin:0 auto 17px; overflow:hidden; border:5px solid white; border-radius:50%; background:var(--profile-accent); box-shadow:0 8px 22px rgba(32,36,31,.16); transition:background .2s, transform .2s; }
+    .profile-preview-avatar svg, .profile-option-avatar svg { display:block; width:100%; height:100%; }
+    .profile-preview-card strong { display:block; font:500 26px/1.15 var(--serif); overflow-wrap:anywhere; }
+    .profile-preview-card small { display:block; margin-top:7px; color:#49523e; font-size:11px; }
+    .profile-editor { min-width:0; padding:26px; border:1px solid var(--line); border-radius:20px; background:var(--paper); box-shadow:0 14px 32px rgba(30,45,25,.06); }
+    .profile-editor-label { display:block; margin-bottom:9px; color:var(--muted); font-size:10px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; }
+    .profile-name-input { width:100%; padding:13px 14px; border:1px solid var(--line); border-radius:8px; background:white; color:var(--ink); font-size:14px; outline:none; }
+    .profile-name-input:focus { border-color:var(--green); box-shadow:0 0 0 3px rgba(64,91,73,.12); }
+    .profile-customize-row { display:flex; align-items:center; justify-content:space-between; gap:15px; margin:19px 0 25px; }
+    .profile-color-input { width:52px; height:40px; padding:3px; border:1px solid var(--line); border-radius:9px; background:white; cursor:pointer; }
+    .profile-options-heading { margin:0 0 12px; font:500 19px var(--serif); }
+    .profile-options { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }
+    .profile-option { min-width:0; padding:9px 5px 8px; border:1px solid var(--line); border-radius:14px; background:#fff; color:var(--ink); text-align:center; cursor:pointer; transition:transform .18s,border-color .18s,box-shadow .18s; }
+    .profile-option:hover { transform:translateY(-2px); border-color:var(--green); }
+    .profile-option[aria-pressed="true"] { border-color:var(--green); box-shadow:inset 0 0 0 2px var(--green),0 5px 13px rgba(30,45,25,.1); }
+    .profile-option:focus-visible { outline:3px solid var(--coral); outline-offset:2px; }
+    .profile-option-avatar { display:block; width:62px; height:62px; margin:0 auto 6px; overflow:hidden; border-radius:50%; background:var(--profile-accent); }
+    .profile-option-name { display:block; overflow:hidden; font-size:10px; font-weight:700; text-overflow:ellipsis; }
+    .profile-save-row { display:flex; align-items:center; gap:14px; margin-top:21px; }
+    .profile-save-button { border:0; cursor:pointer; }
+    .profile-save-status { min-height:1.4em; margin:0; color:var(--green); font-size:11px; line-height:1.4; }
+    .programs-launch-section { padding:42px 0; background:#edf1df; }
+    .programs-launcher { display:flex; width:min(100%,340px); min-height:118px; flex-direction:column; align-items:flex-start; justify-content:center; gap:9px; padding:22px 25px; border:0; border-radius:15px; background:#173b2b; color:#fff; box-shadow:0 14px 32px rgba(23,59,43,.18); text-align:left; cursor:pointer; transition:transform .2s,box-shadow .2s,background .2s; }
+    .programs-launcher:hover { transform:translateY(-3px); background:#24523b; box-shadow:0 18px 38px rgba(23,59,43,.23); }
+    .programs-launcher:focus-visible { outline:4px solid var(--coral); outline-offset:4px; }
+    .programs-launcher strong { font:500 30px/1 var(--serif); }
+    .programs-launcher span { color:#dbe6d8; font-size:11px; }
+    .program-page-dialog { width:min(1120px,calc(100% - 24px)); max-width:none; max-height:92vh; overflow:auto; border:0; padding:0; background:#edf1df; color:var(--ink); box-shadow:0 25px 90px rgba(0,0,0,.4); }
+    .program-page-dialog::backdrop { background:rgba(17,24,19,.72); backdrop-filter:blur(4px); }
+    .program-page-shell { position:relative; min-height:100%; padding:clamp(24px,4vw,46px); }
+    .program-page-close { position:absolute; z-index:2; top:18px; right:18px; width:38px; height:38px; border:1px solid var(--line); border-radius:50%; background:rgba(255,253,248,.82); color:var(--ink); font-size:24px; cursor:pointer; }
+    .program-page-close:hover { background:#fff; }
+    .program-page-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:30px; margin:4px 50px 34px 0; }
+    .program-page-heading h2 { margin:0; font-size:clamp(44px,6vw,62px); }
+    .program-page-heading .section-intro { margin:7px 0 0; }
+    .program-page-heading .program-event-badge { display:inline-flex; }
+    .program-event-badge { display:inline-flex; align-items:center; width:fit-content; margin-top:12px; padding:7px 11px; border-radius:4px; background:#173b2b; color:#fff; font-size:10px; font-weight:700; letter-spacing:.35px; }
+    .program-reel-dialog-heading { position:relative; padding-bottom:35px; }
+    .program-reel-dialog-heading .program-event-badge { position:absolute; right:0; bottom:0; margin:0; }
+    .program-reel-wrap { display:grid; justify-items:center; margin:0 auto 34px; }
+    .program-reel-thumbnail { position:relative; display:flex; width:min(100%,460px); aspect-ratio:1; flex-direction:column; align-items:flex-start; justify-content:space-between; overflow:hidden; padding:clamp(24px,5vw,46px); border:0; border-radius:20px; background:radial-gradient(circle at 79% 22%,rgba(237,117,89,.94) 0 10%,transparent 10.5%),radial-gradient(circle at 18% 82%,rgba(210,232,123,.9) 0 13%,transparent 13.5%),linear-gradient(145deg,#173b2b 0%,#2c6446 54%,#405b49 100%); color:#fffdf8; box-shadow:0 20px 48px rgba(23,59,43,.2); text-align:left; cursor:pointer; transition:transform .22s,box-shadow .22s; }
+    .program-reel-thumbnail:hover { transform:translateY(-4px) rotate(-.5deg); box-shadow:0 27px 55px rgba(23,59,43,.25); }
+    .program-reel-thumbnail:focus-visible { outline:4px solid var(--coral); outline-offset:4px; }
+    .program-reel-thumbnail::before, .program-reel-thumbnail::after { position:absolute; content:''; border:1px solid rgba(255,253,248,.22); border-radius:50%; pointer-events:none; }
+    .program-reel-thumbnail::before { width:78%; aspect-ratio:1; right:-23%; top:-18%; }
+    .program-reel-thumbnail::after { width:55%; aspect-ratio:1; left:-17%; bottom:-24%; }
+    .reel-thumbnail-kicker { position:relative; z-index:1; color:var(--lime); font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; }
+    .reel-thumbnail-title { position:relative; z-index:1; max-width:340px; font:500 clamp(39px,7vw,68px)/.98 var(--serif); letter-spacing:-2px; }
+    .reel-thumbnail-title em { color:var(--lime); }
+    .reel-thumbnail-bottom { position:relative; z-index:1; display:flex; align-items:center; gap:13px; font-size:10px; font-weight:700; letter-spacing:1.4px; }
+    .reel-thumbnail-play { display:grid; width:52px; height:52px; place-items:center; padding-left:3px; border:1px solid rgba(255,255,255,.72); border-radius:50%; background:rgba(255,253,248,.12); font-size:18px; transition:transform .2s,background .2s; }
+    .program-reel-thumbnail:hover .reel-thumbnail-play { transform:scale(1.08); background:rgba(255,253,248,.22); }
+    .program-reel-dialog { width:min(940px,calc(100% - 30px)); max-height:88vh; overflow:auto; border:0; padding:0; background:var(--paper); color:var(--ink); box-shadow:0 25px 90px rgba(0,0,0,.35); }
+    .program-reel-dialog::backdrop { background:rgba(17,24,19,.72); backdrop-filter:blur(4px); }
+    .program-reel-dialog-shell { position:relative; padding:34px; }
+    .program-reel-dialog-heading { margin:0 54px 24px 0; }
+    .program-reel-dialog-heading h2 { margin:12px 0 7px; font-size:clamp(34px,5vw,48px); }
+    .program-reel-dialog-heading p { margin:0; color:var(--muted); font-size:12px; line-height:1.6; }
+    .program-reel-close { position:absolute; top:18px; right:18px; width:38px; height:38px; border:1px solid var(--line); border-radius:50%; background:transparent; color:var(--ink); font-size:24px; cursor:pointer; }
+    .program-reel-close:hover { background:var(--cream); }
+    .program-reel-parts { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .program-reel-part { min-width:0; padding:12px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+    .program-reel-part h3 { margin:2px 0 10px; color:var(--green); font:500 21px var(--serif); }
+    .program-reel-part video { display:block; width:100%; max-height:60vh; aspect-ratio:16/9; border-radius:9px; background:#171a17; }
+    .koco-welcome-prompt { display:none; width:min(560px,calc(100% - 40px)); flex-direction:column; align-items:center; gap:15px; text-align:center; }
+    .koco-welcome.profile-prompt .koco-welcome-mark, .koco-welcome.profile-prompt .koco-welcome-line, .koco-welcome.profile-prompt .koco-welcome-tagline { display:none; }
+    .koco-welcome.profile-prompt .koco-welcome-prompt { display:flex; animation:koco-prompt-in .55s ease both; }
+    .koco-welcome-prompt .eyebrow { color:var(--lime); }
+    .koco-welcome-prompt h1 { max-width:520px; margin:0; color:#fffdf8; font-size:clamp(38px,7vw,62px); letter-spacing:-2px; }
+    .koco-welcome-prompt p { max-width:420px; margin:0; color:#dbe6d8; font-size:14px; line-height:1.7; }
+    .koco-welcome-actions { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:8px; }
+    .koco-welcome-actions button { min-height:46px; padding:12px 18px; border:1px solid var(--lime); background:var(--lime); color:var(--ink); font-size:13px; font-weight:700; cursor:pointer; }
+    .koco-welcome-actions button:hover { background:#e0f19a; transform:translateY(-1px); }
+    .koco-welcome-actions .welcome-skip { border-color:rgba(255,253,248,.55); background:transparent; color:#fffdf8; }
+    .koco-welcome-actions .welcome-skip:hover { background:rgba(255,253,248,.12); }
+    .koco-welcome-actions button:focus-visible { outline:3px solid white; outline-offset:3px; }
+    @keyframes koco-prompt-in { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    @media (max-width:800px) { .profile-maker { grid-template-columns:minmax(190px,.65fr) minmax(0,1.35fr); gap:16px; } .profile-editor { padding:20px; } .profile-options { grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; } .profile-option-avatar { width:52px; height:52px; } }
+    @media (max-width:620px) { .profile-maker { grid-template-columns:1fr; } .profile-preview-card { display:grid; grid-template-columns:94px 1fr; column-gap:16px; align-items:center; padding:17px; text-align:left; } .profile-preview-avatar { grid-row:span 2; width:94px; height:94px; margin:0; } .profile-preview-card strong { font-size:22px; } .profile-options { grid-template-columns:repeat(5,minmax(0,1fr)); } .profile-option { padding:7px 3px; } .profile-option-avatar { width:clamp(30px,11vw,42px); height:clamp(30px,11vw,42px); } .profile-option-name { font-size:9px; } .profile-editor { padding:18px 14px; } .profile-save-row { align-items:flex-start; flex-direction:column; } }
     .contact-form { background:var(--paper); padding:30px; box-shadow:0 14px 40px rgba(30,45,25,.08); }
     .field { margin-bottom:16px; }
     .field label { display:block; text-transform:uppercase; font-size:9px; font-weight:700; letter-spacing:1.4px; margin-bottom:8px; }
@@ -197,6 +282,10 @@
       .quote { padding:65px 20px; }
       .contact-layout { grid-template-columns:1fr; gap:25px; }
       .contact-form { padding:23px; }
+      .program-page-heading { flex-direction:column; gap:14px; margin-right:48px; }
+      .program-page-heading .section-intro { margin:0; }
+      .program-reel-parts { grid-template-columns:1fr; }
+      .program-reel-dialog-shell { padding:28px 17px 18px; }
       .dialog-shell { padding:34px 20px 22px; }
       .celebration-grid { grid-template-columns:1fr; gap:8px; margin-top:20px; }
       .celebration-option { min-height:66px; }
@@ -396,20 +485,44 @@
       .event-photo-overlay.is-closing .event-photo-bubble { opacity:0; }
       .outline-shape.is-active path { animation:none; stroke-dasharray:none; stroke-dashoffset:0; }
       .outline-shape { transition:none; }
-    }</style>
+    }    /* Foreground food-and-drinks movie sticker */
+    .meme-dialog { position:fixed; inset:auto 24px 92px auto; width:min(380px, calc(100vw - 32px)); max-width:none; max-height:calc(100vh - 120px); margin:0; padding:0; overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; border:2px solid var(--ink); border-radius:8px; background:var(--paper); color:var(--ink); box-shadow:0 18px 52px rgba(15,25,18,.28); }
+    .meme-dialog:popover-open { z-index:2147483647; animation:meme-pop-in .28s cubic-bezier(.2,.8,.25,1) both; }
+    .meme-card { position:relative; padding:18px; background:radial-gradient(circle at 50% 33%, #fff 0 25%, transparent 26%), linear-gradient(145deg, #f0f4df, var(--paper) 65%); }
+    .meme-gallery { display:grid; grid-template-columns:1fr; gap:12px; }
+    .food-meme-sticker { min-width:0; padding:12px; border:1px solid var(--line); border-radius:6px; background:var(--paper); box-shadow:3px 4px 0 var(--coral); text-align:center; }
+    .food-meme-sticker .meme-image-link { margin:8px auto; }
+    .food-meme-sticker .meme-image { height:105px; }
+    .food-meme-caption { min-height:3.2em; margin:0; overflow-wrap:anywhere; color:var(--ink); font:700 12px/1.5 'Noto Sans Malayalam', var(--sans); }
+    .food-meme-credit { display:inline-block; margin-top:7px; color:var(--muted); font-size:9px; text-decoration:underline; text-underline-offset:2px; }
+    .meme-close { position:absolute; top:8px; right:9px; display:grid; place-items:center; width:30px; height:30px; border:1px solid var(--line); border-radius:50%; background:var(--paper); color:var(--ink); font-size:21px; line-height:1; cursor:pointer; }
+    .meme-close:hover { background:var(--lime); }
+    .meme-image-link { display:block; width:100%; margin:12px auto; overflow:hidden; border:3px solid var(--ink); background:#ddd; box-shadow:5px 6px 0 var(--coral); transform:rotate(-1deg); }
+    .meme-image { display:block; width:100%; height:154px; object-fit:cover; object-position:center 35%; }
+    @keyframes meme-pop-in { from { opacity:0; transform:translateX(18px) scale(.96); } to { opacity:1; transform:translateX(0) scale(1); } }
+    @media (max-width:620px) { .meme-dialog { inset:auto 12px 84px 12px; width:auto; } .meme-card { padding:14px; } .food-meme-sticker .meme-image { height:120px; } .food-meme-caption { font-size:13px; } }
+    @media (prefers-reduced-motion: reduce) { .meme-dialog:popover-open { animation:none; } }
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <div class="koco-welcome" id="koco-welcome" role="status" aria-label="Welcome to Koco">
+  <div class="koco-welcome" id="koco-welcome" role="region" aria-label="Welcome to Koco">
     <div class="koco-welcome-mark"><span class="koco-welcome-word">koco</span></div>
     <span class="koco-welcome-line" aria-hidden="true"></span>
     <p class="koco-welcome-tagline">Events with feeling</p>
+    <div class="koco-welcome-prompt" id="koco-welcome-prompt" aria-hidden="true">
+      <div class="eyebrow">A little bit of you</div>
+      <h1>Make your profile.</h1>
+      <p>Choose a 2D character from ten profiles, add your name, and customize its color.</p>
+      <div class="koco-welcome-actions"><button id="welcome-make-profile" type="button">Make your profile <span aria-hidden="true">↗</span></button><button class="welcome-skip" id="welcome-skip-profile" type="button">Explore the site</button></div>
+    </div>
   </div>
   <header class="topbar">
     <div class="wrap nav">
       <a class="logo" href="#home" aria-label="Koco home"><span class="logo-mark" aria-hidden="true"></span><span class="logo-word">koco</span></a>
       <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
       <nav class="navlinks" aria-label="Main navigation">
-        <a href="#about">Our approach</a><a href="#services">What we do</a><a href="#work">Selected work</a>
+        <a href="#about">Our approach</a><a href="#services">What we do</a><a href="#work">Selected work</a><a href="#profile">Make your profile</a><a href="#programmes">Programs</a>
       </nav>
       <a class="nav-cta" href="#contact">Let’s make a moment <span>↗</span></a>
     </div>
@@ -486,6 +599,29 @@
       </div>
     </section>
     <section class="quote" id="about"><div class="wrap"><div class="eyebrow">The Koco feeling</div><blockquote>“The best events don’t just look beautiful. They make you feel like you belong there.”</blockquote><cite>Our little north star</cite><div class="quote-stickers" aria-hidden="true"><span class="moment-sticker"><span class="moment-sticker-icon">💚</span><span>Made for together</span></span><span class="moment-sticker"><span class="moment-sticker-icon">🎊</span><span>Good days ahead</span></span><span class="moment-sticker"><span class="moment-sticker-icon">🌼</span><span>Save the date</span></span></div><div class="socials" aria-label="Follow Koco"><a href="https://www.instagram.com/kocoeventmanagement" target="_blank" rel="noopener noreferrer" aria-label="Koco on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>Instagram</a><a href="https://www.facebook.com/kocoeventmanagement" target="_blank" rel="noopener noreferrer" aria-label="Koco on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>Facebook</a></div></div></section>
+    <section class="profile-section section" id="profile">
+      <div class="wrap">
+        <div class="section-heading"><div><div class="eyebrow">A little bit of you</div><h2 id="profile-heading" tabindex="-1">Make your profile.</h2></div><p class="section-intro">Choose a 2D character, add your name, and make it yours with a custom color. Your profile stays on this device.</p></div>
+        <div class="profile-maker">
+          <aside class="profile-preview-card" aria-label="Profile preview">
+            <div class="profile-preview-avatar" id="profile-preview-avatar" aria-hidden="true"></div>
+            <strong id="profile-preview-name">Your profile</strong>
+            <small id="profile-preview-choice">Asha avatar</small>
+          </aside>
+          <div class="profile-editor">
+            <label class="profile-editor-label" for="profile-name">Your profile name</label>
+            <input class="profile-name-input" id="profile-name" type="text" maxlength="24" placeholder="What should we call you?" autocomplete="nickname" />
+            <div class="profile-customize-row"><label class="profile-editor-label" for="profile-color" style="margin:0">Customize your color</label><input class="profile-color-input" id="profile-color" type="color" value="#d2e87b" aria-label="Choose your profile color" /></div>
+            <h3 class="profile-options-heading">Choose one of 10 profiles</h3>
+            <div class="profile-options" id="profile-options" role="group" aria-label="Choose a 2D profile"><p>Loading profiles…</p></div>
+            <div class="profile-save-row"><button class="button profile-save-button" id="profile-save" type="button">Save profile <span>✓</span></button><p class="profile-save-status" id="profile-save-status" role="status" aria-live="polite">Pick a character and customize it.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="programs-launch-section" id="programmes">
+      <div class="wrap"><button class="programs-launcher" id="programs-open" type="button" aria-haspopup="dialog" aria-controls="program-page-dialog"><strong>Programs</strong><span>Open the birthday programme ↗</span></button></div>
+    </section>
     <section class="contact section" id="contact">
       <div class="wrap contact-layout">
         <div><div class="eyebrow">Your turn</div><h2>Have a good feeling about this?</h2><p class="section-intro">Tell us what you’re dreaming up. We’ll bring the coffee, ask the right questions, and start imagining together.</p><a class="text-link" href="#home">Back to the top <span>↑</span></a><div class="contact-stickers" aria-hidden="true"><span class="moment-sticker"><span class="moment-sticker-icon">💌</span><span>Tell us the feeling</span></span><span class="moment-sticker"><span class="moment-sticker-icon">🎈</span><span>Make a moment</span></span></div></div>
@@ -497,6 +633,29 @@
       </div>
     </section>
   </main>
+  <dialog class="program-page-dialog" id="program-page-dialog" aria-labelledby="program-page-title">
+    <div class="program-page-shell">
+      <button class="program-page-close" id="program-page-close" type="button" aria-label="Close programmes page">×</button>
+      <div class="program-page-heading"><div><h2 id="program-page-title">Programmes</h2><span class="program-event-badge">Dhiya’s birthday</span></div><p class="section-intro">Tap the reel to watch both parts of the birthday programme.</p></div>
+      <div class="program-reel-wrap">
+        <button class="program-reel-thumbnail" id="program-reel-open" type="button" aria-haspopup="dialog" aria-controls="program-reel-dialog" aria-label="Watch Dhiya’s birthday programme, parts 1 and 2">
+          <span class="reel-thumbnail-kicker">Dhiya’s birthday</span>
+          <span class="reel-thumbnail-title">Good times<br /><em>together.</em></span>
+          <span class="reel-thumbnail-bottom"><span class="reel-thumbnail-play" aria-hidden="true">▶</span><span>WATCH PART 1 + 2</span></span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="program-reel-dialog" id="program-reel-dialog" aria-labelledby="program-reel-title" aria-describedby="program-reel-description">
+    <div class="program-reel-dialog-shell">
+      <button class="program-reel-close" id="program-reel-close" type="button" aria-label="Close program videos">×</button>
+      <div class="program-reel-dialog-heading"><div class="eyebrow">Birthday videos</div><h2 id="program-reel-title">Programmes</h2><p id="program-reel-description">Choose Part 1 or Part 2 to watch.</p><span class="program-event-badge">Dhiya’s birthday</span></div>
+      <div class="program-reel-parts">
+        <article class="program-reel-part"><h3>Part 1</h3><video controls playsinline preload="metadata"><source src="videos/program-part-1.mp4" type="video/mp4" />Your browser can’t play this video.</video></article>
+        <article class="program-reel-part"><h3>Part 2</h3><video controls playsinline preload="metadata"><source src="videos/program-part-2.mp4" type="video/mp4" />Your browser can’t play this video.</video></article>
+      </div>
+    </div>
+  </dialog>
   <dialog class="celebration-dialog" id="celebration-dialog" aria-labelledby="celebration-title" aria-describedby="celebration-description">
     <div class="dialog-shell">
       <button class="dialog-close" type="button" aria-label="Close celebration options">×</button>
@@ -552,15 +711,15 @@
         </section>
         <section class="form-step" data-form-step="1" aria-labelledby="step-title-1" hidden><span class="planning-sticker planning-sticker--style" aria-hidden="true">🎨</span>
           <h3 class="form-step-heading" id="step-title-1">What style do you have in mind?</h3>
-          <fieldset class="choice-group"><legend>Choose any that feel right</legend><div class="check-grid">
-            <label class="check-option visual-choice"><input type="checkbox" name="style[]" value="Traditional"><span class="visual-choice-photo"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy" /></span><span class="visual-choice-caption">Traditional</span></label>
-            <label class="check-option visual-choice"><input type="checkbox" name="style[]" value="Modern"><span class="visual-choice-photo"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy" /></span><span class="visual-choice-caption">Modern</span></label>
-            <label class="check-option visual-choice"><input type="checkbox" name="style[]" value="Elegant"><span class="visual-choice-photo"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy" /></span><span class="visual-choice-caption">Elegant</span></label>
-            <label class="check-option visual-choice"><input type="checkbox" name="style[]" value="Minimal"><span class="visual-choice-photo"><img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy" /></span><span class="visual-choice-caption">Minimal</span></label>
-            <label class="check-option visual-choice"><input type="checkbox" name="style[]" value="Colorful and playful"><span class="visual-choice-photo"><img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy" /></span><span class="visual-choice-caption">Colorful &amp; playful</span></label>
-            <label class="check-option visual-choice"><input type="checkbox" name="style[]" value="Cultural"><span class="visual-choice-photo"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy" /></span><span class="visual-choice-caption">Cultural</span></label>
-            <label class="check-option visual-choice"><input type="checkbox" name="style[]" value="Relaxed and casual"><span class="visual-choice-photo"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy" /></span><span class="visual-choice-caption">Relaxed &amp; casual</span></label>
-            <label class="check-option visual-choice"><input type="checkbox" name="style[]" value="Not sure yet"><span class="visual-choice-photo"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy" /></span><span class="visual-choice-caption">Not sure yet</span></label>
+          <fieldset class="choice-group"><legend>Choose one style</legend><div class="check-grid">
+            <label class="check-option visual-choice"><input type="radio" name="style" value="Traditional"><span class="visual-choice-photo"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy" /></span><span class="visual-choice-caption">Traditional</span></label>
+            <label class="check-option visual-choice"><input type="radio" name="style" value="Modern"><span class="visual-choice-photo"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy" /></span><span class="visual-choice-caption">Modern</span></label>
+            <label class="check-option visual-choice"><input type="radio" name="style" value="Elegant"><span class="visual-choice-photo"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy" /></span><span class="visual-choice-caption">Elegant</span></label>
+            <label class="check-option visual-choice"><input type="radio" name="style" value="Minimal"><span class="visual-choice-photo"><img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy" /></span><span class="visual-choice-caption">Minimal</span></label>
+            <label class="check-option visual-choice"><input type="radio" name="style" value="Colorful and playful"><span class="visual-choice-photo"><img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy" /></span><span class="visual-choice-caption">Colorful &amp; playful</span></label>
+            <label class="check-option visual-choice"><input type="radio" name="style" value="Cultural"><span class="visual-choice-photo"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy" /></span><span class="visual-choice-caption">Cultural</span></label>
+            <label class="check-option visual-choice"><input type="radio" name="style" value="Relaxed and casual"><span class="visual-choice-photo"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy" /></span><span class="visual-choice-caption">Relaxed &amp; casual</span></label>
+            <label class="check-option visual-choice"><input type="radio" name="style" value="Not sure yet"><span class="visual-choice-photo"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy" /></span><span class="visual-choice-caption">Not sure yet</span></label>
           </div></fieldset>
           <div class="wizard-actions"><button class="wizard-back" type="button" data-wizard-back>← Back</button><button class="button" type="button" data-wizard-next>Continue <span>↗</span></button></div>
         </section>
@@ -622,7 +781,13 @@
       <span class="event-photo-sparkle" aria-hidden="true">✦</span>
     </div>
   </dialog>
-  <footer><div class="wrap footer-row"><a class="logo footer-logo" href="#home"><span class="logo-mark" aria-hidden="true"></span><span class="logo-word">koco</span></a><span class="footer-sticker" aria-hidden="true"><span>✳</span>Made with a little magic</span><span>Gather well. Make it matter. © <span id="year"></span> Koco</span><div class="footer-links"><a href="#services">Services</a><a href="#work">Our work</a><a href="#contact">Say hello</a></div></div></footer>
+   <div class="meme-dialog" id="meme-dialog" popover="manual" role="dialog" aria-modal="false" aria-label="Food and drinks movie meme">
+    <div class="meme-card">
+      <button class="meme-close" id="meme-close" type="button" aria-label="Close meme">×</button>
+       <div class="meme-gallery" id="food-meme-gallery" aria-label="Food and drinks movie meme"></div>
+    </div>
+   </div>
+  <footer><div class="wrap footer-row"><a class="logo footer-logo" href="#home"><span class="logo-mark" aria-hidden="true"></span><span class="logo-word">koco</span></a><span class="footer-sticker" aria-hidden="true"><span>✳</span>Made with a little magic</span><span>Gather well. Make it matter. © <span id="year"></span> Koco</span><div class="footer-links"><a href="#services">Services</a><a href="#work">Our work</a><a href="#programmes">Programs</a><a href="#contact">Say hello</a></div></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite">Thanks for the hello! Connect a form service to receive messages.</div>
   <button class="guide-launcher" id="guide-toggle" type="button" aria-expanded="false" aria-controls="guide-window">
     <span class="guide-avatar" aria-hidden="true"></span><span class="guide-launcher-copy"><strong>Ask Koco Guide</strong><small>Your AI event planning helper</small></span><span aria-hidden="true">↗</span>
@@ -712,7 +877,7 @@
       event.preventDefault();
       if (!contactForm.reportValidity()) return;
       const formData = new FormData(contactForm);
-      const styles = [...contactForm.querySelectorAll('input[name="style[]"]:checked')].map(input => input.value);
+      const style = contactForm.querySelector('input[name="style"]:checked')?.value || '';
       const included = [...contactForm.querySelectorAll('input[name="want[]"]:checked')].map(input => input.value);
       const excluded = [...contactForm.querySelectorAll('input[name="avoid[]"]:checked')].map(input => input.value);
       const message = [
@@ -723,7 +888,7 @@
         `Date: ${formData.get('eventDate') || 'Not decided yet'}`,
         `Time: ${formData.get('eventTime') || 'Not decided yet'}`,
         `Place: ${formData.get('eventPlace') || 'Not decided yet'}`,
-        styles.length ? `Style: ${styles.join(', ')}` : '',
+        style ? `Style: ${style}` : '',
         included.length ? `Would like included: ${included.join(', ')}` : '',
         excluded.length ? `Prefer to leave out: ${excluded.join(', ')}` : '',
         formData.get('event') ? `Details: ${formData.get('event')}` : ''
@@ -995,11 +1160,54 @@
   </script>
 
   <script>
-    // Show the welcome logo briefly, then fade into the main KOCO website.
-    window.addEventListener('DOMContentLoaded', () => {
+    // Follow the short Koco welcome with a green profile invitation.
+    (() => {
       const welcome = document.getElementById('koco-welcome');
-      if (welcome) window.setTimeout(() => welcome.classList.add('dismissed'), 2400);
-    });
+      const prompt = document.getElementById('koco-welcome-prompt');
+      const makeProfile = document.getElementById('welcome-make-profile');
+      const skipProfile = document.getElementById('welcome-skip-profile');
+      if (!welcome || !prompt || !makeProfile || !skipProfile) return;
+
+      function closeWelcome(goToProfile) {
+        welcome.classList.add('dismissed');
+        welcome.setAttribute('aria-hidden', 'true');
+        if (!goToProfile) return;
+        window.setTimeout(() => {
+          document.getElementById('profile')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          document.getElementById('profile-heading')?.focus({ preventScroll: true });
+        }, 1300);
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        window.setTimeout(() => {
+          if (welcome.classList.contains('dismissed')) return;
+          welcome.classList.add('profile-prompt');
+          welcome.setAttribute('aria-label', 'Welcome to Koco. Make your profile or explore the site.');
+          prompt.setAttribute('aria-hidden', 'false');
+          makeProfile.focus({ preventScroll: true });
+        }, 2400);
+      });
+
+      makeProfile.addEventListener('click', () => closeWelcome(true));
+      skipProfile.addEventListener('click', () => closeWelcome(false));
+      welcome.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          closeWelcome(false);
+          return;
+        }
+        if (event.key !== 'Tab' || !welcome.classList.contains('profile-prompt')) return;
+        const buttons = [makeProfile, skipProfile];
+        const first = buttons[0];
+        const last = buttons[buttons.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+    })();
   </script>
   <script>
     // Reveal key moments as they enter the viewport; keep everything visible for reduced-motion users.
@@ -1019,6 +1227,230 @@
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
       targets.forEach(target => observer.observe(target));
+    })();
+  </script>
+  <script>
+    // Show one random food-related Malayalam movie GIF when Food and drinks is selected.
+    (() => {
+      const memeDialog = document.getElementById('meme-dialog');
+      const memeGallery = document.getElementById('food-meme-gallery');
+      const memeClose = document.getElementById('meme-close');
+      let hideMemeTimer;
+      const foodMemes = [
+        {
+          imageUrl: 'https://media1.tenor.com/m/eWy730z8euoAAAAd/meow-stealing.gif',
+          imageSourceUrl: 'https://tenor.com/view/meow-stealing-dileep-tasty-flavoursome-gif-8749574743817747178',
+          movie: 'Marykkundoru Kunjaadu (2010)',
+          description: 'Dileep sneaking a tasty bite',
+          dialogue: 'ആരും കണ്ടില്ല',
+          creditText: 'Movie meme ↗'
+        },
+        {
+          imageUrl: 'https://media1.tenor.com/m/L9IcwHPD_loAAAAd/eating-biju-menon.gif',
+          imageSourceUrl: 'https://tenor.com/view/eating-biju-menon-malayalamrykkundoru-kunjaadu-eat-food-gif-3445848277793373786',
+          movie: 'Marykkundoru Kunjaadu (2010)',
+          description: 'Biju Menon enjoying a meal',
+          dialogue: '',
+          creditText: 'Movie meme ↗'
+        }
+      ];
+      let lastFoodMemeIndex = -1;
+      function showFoodMeme() {
+        memeGallery.replaceChildren();
+        let memeIndex = Math.floor(Math.random() * foodMemes.length);
+        if (foodMemes.length > 1 && memeIndex === lastFoodMemeIndex) {
+          memeIndex = (memeIndex + 1 + Math.floor(Math.random() * (foodMemes.length - 1))) % foodMemes.length;
+        }
+        lastFoodMemeIndex = memeIndex;
+        const sticker = foodMemes[memeIndex];
+        const card = document.createElement('article');
+        card.className = 'food-meme-sticker';
+        const imageLink = document.createElement('a');
+        imageLink.className = 'meme-image-link';
+        imageLink.href = sticker.imageSourceUrl;
+        imageLink.target = '_blank';
+        imageLink.rel = 'noopener noreferrer';
+        imageLink.setAttribute('aria-label', `Open the ${sticker.description} movie meme`);
+        const image = document.createElement('img');
+        image.className = 'meme-image';
+        image.src = sticker.imageUrl;
+        image.alt = `${sticker.description} · ${sticker.movie}`;
+        image.loading = 'lazy';
+        imageLink.append(image);
+        const caption = document.createElement('p');
+        caption.className = 'food-meme-caption';
+        caption.lang = 'ml';
+        caption.textContent = sticker.dialogue;
+        const credit = document.createElement('a');
+        credit.className = 'food-meme-credit';
+        credit.href = sticker.dialogueSourceUrl || sticker.imageSourceUrl;
+        credit.target = '_blank';
+        credit.rel = 'noopener noreferrer';
+        credit.textContent = sticker.creditText;
+        card.append(imageLink);
+        if (sticker.dialogue) card.append(caption);
+        card.append(credit);
+        memeGallery.append(card);
+        memeDialog.showPopover();
+        window.clearTimeout(hideMemeTimer);
+        hideMemeTimer = window.setTimeout(() => {
+          if (memeDialog.matches(':popover-open')) memeDialog.hidePopover();
+        }, 3000);
+      }
+
+      document.addEventListener('change', event => {
+        const field = event.target;
+        if (!(field instanceof HTMLInputElement) || field.name !== 'want[]' || field.value !== 'Food and drinks') return;
+        if (field.checked) showFoodMeme();
+        else {
+          window.clearTimeout(hideMemeTimer);
+          if (memeDialog.matches(':popover-open')) memeDialog.hidePopover();
+        }
+      });
+
+      memeClose.addEventListener('click', () => {
+        window.clearTimeout(hideMemeTimer);
+        if (memeDialog.matches(':popover-open')) memeDialog.hidePopover();
+      });
+    })();
+  </script>
+  <script>
+    // Open the programmes page from its green card on the main site.
+    (() => {
+      const pageDialog = document.getElementById('program-page-dialog');
+      document.getElementById('programs-open').addEventListener('click', () => pageDialog.showModal());
+      document.getElementById('program-page-close').addEventListener('click', () => pageDialog.close());
+      pageDialog.addEventListener('click', event => {
+        if (event.target === pageDialog) pageDialog.close();
+      });
+    })();
+  </script>
+  <script>
+    // Open the paired program videos from the square reel thumbnail.
+    (() => {
+      const reelDialog = document.getElementById('program-reel-dialog');
+      document.getElementById('program-reel-open').addEventListener('click', () => reelDialog.showModal());
+      document.getElementById('program-reel-close').addEventListener('click', () => reelDialog.close());
+      reelDialog.addEventListener('click', event => {
+        if (event.target === reelDialog) reelDialog.close();
+      });
+      reelDialog.addEventListener('close', () => {
+        reelDialog.querySelectorAll('video').forEach(video => video.pause());
+      });
+    })();
+  </script>
+  <script>
+    // Let visitors choose, color, name, and save a simple 2D profile on this device.
+    (() => {
+      const profiles = [
+        { id: 'asha', name: 'Asha', skin: '#bd795e', hair: '#30201d', shirt: '#ed7559', style: 'long' },
+        { id: 'nila', name: 'Nila', skin: '#e2ab8a', hair: '#28222d', shirt: '#637fbd', style: 'curly' },
+        { id: 'mira', name: 'Mira', skin: '#f1c8a5', hair: '#6d422d', shirt: '#d7a33f', style: 'bob' },
+        { id: 'kavi', name: 'Kavi', skin: '#966044', hair: '#211b19', shirt: '#6e9b78', style: 'short' },
+        { id: 'dev', name: 'Dev', skin: '#c58c6e', hair: '#352a27', shirt: '#448b95', style: 'crop' },
+        { id: 'tara', name: 'Tara', skin: '#e8bda0', hair: '#523248', shirt: '#bc729e', style: 'bun' },
+        { id: 'rio', name: 'Rio', skin: '#a86b50', hair: '#251b1b', shirt: '#d17a43', style: 'afro' },
+        { id: 'anya', name: 'Anya', skin: '#d39776', hair: '#39252d', shirt: '#8971b5', style: 'waves' },
+        { id: 'kai', name: 'Kai', skin: '#d9ad8f', hair: '#30332c', shirt: '#4d8c70', style: 'fringe' },
+        { id: 'zoya', name: 'Zoya', skin: '#82513d', hair: '#211820', shirt: '#d35860', style: 'headband' }
+      ];
+      const hairShapes = {
+        long: { back: 'M29 51C20 22 35 5 60 5s40 17 31 46l-2 43H31z', front: 'M33 41C34 19 44 12 60 12s27 10 28 30c-8-9-17-13-28-12-10 0-19 5-27 11z' },
+        curly: { back: 'M27 49C19 34 23 13 38 12 45 0 60 4 65 9c14-5 29 7 28 22l-4 29H31z', front: 'M30 41c-2-15 6-27 17-28 7-8 19-8 26 0 10 1 17 13 16 27-9-9-18-12-28-11-12 0-22 5-31 12z' },
+        bob: { back: 'M28 49C22 20 37 7 60 7s38 13 32 42l-6 34H34z', front: 'M32 40C34 19 44 12 60 12s26 9 28 29c-8-7-17-10-28-10s-20 3-28 9z' },
+        short: { back: 'M30 45C25 18 39 7 60 7s35 11 30 38l-8 19H38z', front: 'M31 39C32 17 44 10 60 10s28 9 29 27c-10-7-18-9-29-8-11 0-20 3-29 10z' },
+        crop: { back: 'M31 43C27 20 41 9 60 9s33 11 29 34l-8 17H39z', front: 'M32 37C34 18 44 12 60 12s25 8 27 24c-8-6-16-9-27-8-11 0-20 3-28 9z' },
+        bun: { back: 'M29 49C22 21 38 7 60 7s38 14 31 42l-4 31H33z', front: 'M32 40C34 19 44 12 60 12s26 9 28 29c-8-8-17-12-28-11-11 0-20 4-28 10z' },
+        afro: { back: 'M27 53C13 40 21 13 38 13 45-1 60 3 66 10c14-7 31 7 28 22 11 11 4 25-3 31H30z', front: 'M29 42c-2-18 8-30 19-30 7-8 20-7 26 1 12 2 17 15 16 29-9-9-18-12-29-12s-22 5-32 12z' },
+        waves: { back: 'M29 51C19 23 35 6 60 6s41 17 31 45l-4 43H33l-3-24 7-7-8-7 7-8z', front: 'M32 41C34 19 44 12 60 12s27 10 28 30c-9-8-17-12-28-11-11 0-20 4-28 10z' },
+        fringe: { back: 'M29 47C24 20 38 7 60 7s36 13 31 40l-6 22H35z', front: 'M31 40C33 18 44 11 60 11s27 10 29 31c-8-5-12-10-16-15-3 8-9 13-15 15-7-1-12-3-16-8-3 4-7 7-11 10z' },
+        headband: { back: 'M28 51C22 20 38 7 60 7s38 13 32 44l-6 37H34z', front: 'M31 40C33 19 44 12 60 12s27 9 29 28c-9-7-18-10-29-10-10 0-20 4-29 10z' }
+      };
+      const options = document.getElementById('profile-options');
+      const preview = document.getElementById('profile-preview-avatar');
+      const previewName = document.getElementById('profile-preview-name');
+      const previewChoice = document.getElementById('profile-preview-choice');
+      const nameInput = document.getElementById('profile-name');
+      const colorInput = document.getElementById('profile-color');
+      const saveButton = document.getElementById('profile-save');
+      const status = document.getElementById('profile-save-status');
+      let selectedProfile = profiles[0];
+      options.replaceChildren();
+
+      function avatarSvg(profile, accent) {
+        const hair = hairShapes[profile.style];
+        const bun = profile.style === 'bun' ? `<circle cx="81" cy="16" r="12" fill="${profile.hair}"/>` : '';
+        const glasses = ['nila', 'dev'].includes(profile.id) ? '<g fill="none" stroke="#20241f" stroke-width="2.5"><circle cx="49" cy="49" r="7"/><circle cx="70" cy="49" r="7"/><path d="M56 49h7"/></g>' : '';
+        const headband = profile.style === 'headband' ? '<path d="M34 35q26-17 52 0" fill="none" stroke="#ed7559" stroke-width="5" stroke-linecap="round"/>' : '';
+        const flower = ['mira', 'tara', 'zoya'].includes(profile.id) ? '<g transform="translate(81 22)" fill="#fffdf8" stroke="#20241f" stroke-width="1"><circle cx="0" cy="-5" r="3.5"/><circle cx="5" cy="0" r="3.5"/><circle cx="0" cy="5" r="3.5"/><circle cx="-5" cy="0" r="3.5"/><circle r="2" fill="#ed7559"/></g>' : '';
+        return `<svg viewBox="0 0 120 120" role="img" aria-label="${profile.name} 2D avatar"><circle cx="60" cy="60" r="59" fill="${accent}"/><path d="M15 120v-16c0-20 17-31 45-31s45 11 45 31v16" fill="${profile.shirt}"/><rect x="52" y="68" width="16" height="19" rx="7" fill="${profile.skin}"/><path d="${hair.back}" fill="${profile.hair}"/><circle cx="37" cy="51" r="6" fill="${profile.skin}"/><circle cx="83" cy="51" r="6" fill="${profile.skin}"/><ellipse cx="60" cy="49" rx="22" ry="28" fill="${profile.skin}"/><path d="${hair.front}" fill="${profile.hair}"/>${headband}${bun}<g fill="#20241f"><ellipse cx="51" cy="53" rx="1.8" ry="2.4"/><ellipse cx="69" cy="53" rx="1.8" ry="2.4"/></g><path d="M54 64q6 5 12 0" fill="none" stroke="#713f37" stroke-width="2" stroke-linecap="round"/><circle cx="45" cy="61" r="3" fill="#ed7559" opacity=".48"/><circle cx="75" cy="61" r="3" fill="#ed7559" opacity=".48"/>${glasses}${flower}</svg>`;
+      }
+
+      function renderPreview() {
+        const accent = colorInput.value;
+        preview.style.setProperty('--profile-accent', accent);
+        preview.innerHTML = avatarSvg(selectedProfile, accent);
+        previewName.textContent = nameInput.value.trim() || 'Your profile';
+        previewChoice.textContent = `${selectedProfile.name} avatar · custom color`;
+      }
+
+      profiles.forEach(profile => {
+        const button = document.createElement('button');
+        button.className = 'profile-option';
+        button.type = 'button';
+        button.setAttribute('aria-pressed', 'false');
+        button.setAttribute('aria-label', `${profile.name} 2D profile`);
+        const avatar = document.createElement('span');
+        avatar.className = 'profile-option-avatar';
+        avatar.style.setProperty('--profile-accent', profile.shirt);
+        avatar.innerHTML = avatarSvg(profile, profile.shirt);
+        const name = document.createElement('span');
+        name.className = 'profile-option-name';
+        name.textContent = profile.name;
+        button.append(avatar, name);
+        button.addEventListener('click', () => {
+          selectedProfile = profile;
+          options.querySelectorAll('.profile-option').forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+          status.textContent = `${profile.name} selected. Customize the name or color, then save.`;
+          renderPreview();
+        });
+        options.append(button);
+      });
+
+      nameInput.addEventListener('input', renderPreview);
+      colorInput.addEventListener('input', renderPreview);
+      colorInput.addEventListener('change', renderPreview);
+      saveButton.addEventListener('click', () => {
+        const displayName = nameInput.value.trim();
+        if (!displayName) {
+          status.textContent = 'Add a profile name before saving.';
+          nameInput.focus();
+          return;
+        }
+        try {
+          localStorage.setItem('koco-profile-v1', JSON.stringify({ name: displayName, profileId: selectedProfile.id, color: colorInput.value }));
+          status.textContent = 'Profile saved on this device.';
+        } catch {
+          status.textContent = 'This browser could not save the profile right now.';
+        }
+      });
+
+      try {
+        const saved = JSON.parse(localStorage.getItem('koco-profile-v1') || 'null');
+        if (saved) {
+          selectedProfile = profiles.find(profile => profile.id === saved.profileId) || profiles[0];
+          nameInput.value = typeof saved.name === 'string' ? saved.name.slice(0, 24) : '';
+          colorInput.value = /^#[0-9a-f]{6}$/i.test(saved.color || '') ? saved.color : '#d2e87b';
+          const selectedButton = [...options.querySelectorAll('.profile-option')].find(button => button.getAttribute('aria-label') === `${selectedProfile.name} 2D profile`);
+          if (selectedButton) selectedButton.setAttribute('aria-pressed', 'true');
+          status.textContent = 'Your saved profile is ready to customize.';
+        } else {
+          options.querySelector('.profile-option')?.setAttribute('aria-pressed', 'true');
+        }
+      } catch {
+        options.querySelector('.profile-option')?.setAttribute('aria-pressed', 'true');
+      }
+      renderPreview();
     })();
   </script>
 </body>
